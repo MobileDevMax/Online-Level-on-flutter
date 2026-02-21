@@ -1,0 +1,66 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(OnlineLevelApp());
+
+class OnlineLevelApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Online Level',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: LevelHomePage(),
+    );
+  }
+}
+
+class LevelHomePage extends StatefulWidget {
+  @override
+  _LevelHomePageState createState() => _LevelHomePageState();
+}
+
+class _LevelHomePageState extends State<LevelHomePage> {
+  double _currentLevel = 1.0; 
+  final double _minLevel = 1.0;
+  final double _maxLevel = 100.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Online Level'),
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'Current Level: ${_currentLevel.toInt()}',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              SizedBox(height: 40),
+              Slider(
+                value: _currentLevel,
+                min: _minLevel,
+                max: _maxLevel,
+                divisions: (_maxLevel - _minLevel).toInt(),
+                label: _currentLevel.toInt().toString(),
+                onChanged: (double value) {
+                  setState(() {
+                    _currentLevel = value;
+                  });
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
